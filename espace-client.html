@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace client - HESSFR</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="login-view"><div class="login-wrap"><div class="card login-box">
+<a href="index.html"><img src="https://i.ibb.co/XkK9LNDR/test.png" alt="HESSFR"></a>
+<h1>Accès espace client</h1>
+<form id="login-form">
+<div class="field"><label for="email">Identifiant (email ou n° de ligne)</label><input type="text" id="email" required></div>
+<div class="field"><label for="password">Mot de passe</label><input type="password" id="password" required></div>
+<button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+</form>
+<div class="small"><p><a href="#">Mot de passe oublié ?</a></p><p>Pas encore de compte ? <a href="#">S'inscrire</a></p><p><a href="index.html">← Retour au site</a></p></div>
+</div></div></div>
+
+<div id="dashboard">
+<header class="header"><div class="container navbar">
+<a href="index.html"><img src="https://i.ibb.co/XkK9LNDR/test.png" alt="HESSFR"></a>
+<div class="user">Bonjour, HESSFR | <a href="#" id="logout">Déconnexion</a></div>
+</div></header>
+<main class="container">
+<section class="dash-head"><h1>Mon espace client</h1><p>Bienvenue sur votre tableau de bord HESSFR.</p></section>
+<div class="dash">
+<div>
+<div class="card"><div class="card-head"><h2>Mon forfait mobile</h2><a href="#">Changer de forfait</a></div>
+<h3>Chico De Samos 5000 To (Wifi Speedtest)</h3>
+<p><strong>Numéro de ligne :</strong> +33 6 12 34 56 78</p>
+<p><strong>Prochain renouvellement le :</strong> 01/11/2025</p></div>
+<div class="card"><div class="card-head"><h2>Ma consommation</h2></div>
+<p><strong>Internet mobile :</strong> 254155457447,5 To / 5000 To</p>
+<div class="bar"><div style="width:41.6%">1000000000%</div></div>
+<p style="margin-top:18px"><strong>Appels et SMS/MMS :</strong> illimités</p></div>
+<div class="card"><div class="card-head"><h2>Mes dernières factures</h2><a href="#">Voir toutes mes factures</a></div>
+<ul class="rows">
+<li><span>Facture du 01 octobre 2025</span><a href="#">Télécharger (PDF)</a></li>
+<li><span>Facture du 01 septembre 2025</span><a href="#">Télécharger (PDF)</a></li>
+<li><span>Facture du 01 août 2025</span><a href="#">Télécharger (PDF)</a></li>
+</ul></div>
+</div>
+<aside>
+<div class="card quick"><h2 style="font-size:1.25rem;margin-bottom:16px">Accès rapides</h2>
+<a href="#">Gérer mes options</a><a href="#">Suivre ma commande</a><a href="#">Obtenir mon code PUK</a><a href="#">Mes informations personnelles</a><a href="aide.html">Aide et contact</a></div>
+<div class="card"><h2 style="font-size:1.25rem;margin-bottom:10px">Infos &amp; nouveautés</h2><p style="color:var(--muted)">Passez à la 5G+ pour seulement 2€/mois en plus !</p><a href="#" style="color:var(--blue2)">Découvrir</a></div>
+</aside>
+</div></main></div>
+<script>
+const lv=document.getElementById('login-view'),dv=document.getElementById('dashboard');
+document.getElementById('login-form').addEventListener('submit',e=>{e.preventDefault();lv.style.display='none';dv.style.display='block'});
+document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();dv.style.display='none';lv.style.display='block'});
+</script>
+</body></html>

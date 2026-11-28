@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte des réseaux - HESSFR</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head><body>
+<header class="header"><div class="container navbar">
+<a href="index.html" aria-label="Accueil HESSFR"><img src="https://i.ibb.co/XkK9LNDR/test.png" alt="HESSFR"></a>
+<nav><ul class="nav-links">
+<li><a href="cartetest.html" class="on">Carte des réseaux</a></li>
+<li><a href="index.html#mobiles">Forfaits mobiles</a></li>
+<li><a href="index.html#box">Box internet</a></li>
+<li><a href="index.html#pourquoi">Pourquoi nous ?</a></li>
+<li><a href="espace-client.html" >Espace client</a></li>
+<li><a href="aide.html" >Aide</a></li>
+</ul></nav></div></header>
+<div class="map-wrap">
+<div id="mapid"></div>
+<div class="net" role="group" aria-label="Type de réseau">
+<button id="btn5G" type="button">5G</button>
+<button id="btn4G" type="button" class="active">4G</button>
+</div></div>
+<script>
+const map=L.map('mapid').setView([48.8014,2.1301],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
+map.locate({setView:true,maxZoom:16});
+map.on('locationfound',e=>{
+  L.marker(e.latlng).addTo(map).bindPopup('Vous êtes ici (à '+Math.round(e.accuracy)+' m près)').openPopup();
+  L.circle(e.latlng,e.accuracy,{color:'#2f6bff',fillColor:'#2f6bff',fillOpacity:.2,weight:1}).addTo(map);
+});
+map.on('locationerror',e=>console.warn('Localisation impossible :',e.message));
+const b4=document.getElementById('btn4G'),b5=document.getElementById('btn5G');
+function pick(on,off){on.classList.toggle('active');if(on.classList.contains('active'))off.classList.remove('active')}
+b4.onclick=()=>pick(b4,b5);b5.onclick=()=>pick(b5,b4);
+</script>
+</body></html>
